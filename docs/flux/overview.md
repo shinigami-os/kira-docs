@@ -53,7 +53,7 @@ flux reads `/etc/flux/flux.conf` at startup, a plain `key = value` file:
 ```ini
 local_repo_path = /var/lib/flux/recipes
 remote_repo_url = https://github.com/shinigami-os/flux-recipes
-binary_cache_url = https://cache.kira-linux.com
+binary_cache_url = https://dl.kira-linux.com/cache
 default_build_flags = -O2 -pipe -march=x86-64-v2
 flux_pub_path = /etc/flux/flux.pub
 flux_secret_key_path = /home/you/.minisign/flux.key
