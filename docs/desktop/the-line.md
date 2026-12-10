@@ -22,6 +22,7 @@ Three small tiles sit beneath the line, and when you need more they grow into pa
 - **Wallpapers and colours** (`Super+T`): pictures, animated GIFs and videos, for every screen or one. The accent can follow the wallpaper, and GTK and Qt apps wear the same colours.
 - **A settings app** (`Super+I`) with a search over every setting: network, Bluetooth, sound, displays, input, appearance, shortcuts, power, notifications, night light, sign-in, and more.
 - **A lock screen** drawn as the line, with face (howdy) and fingerprint (fprintd) unlock as options.
+- **Add-ons** (Settings › Add-ons): [Rinne](/desktop/rinne), the Game of Life as a living wallpaper; Kagemusha, a decoy screen bigger than the real one; and Kokuin, how the machine boots. Each one is installed, removed and set up from there, and The Line never depends on them.
 - **The rest**: a cheat sheet that reads every shortcut live (`Super+F1`), clipboard history, an emoji picker, screenshots and screen recording, a notification daemon, and a few surprises.
 
 It runs on one screen or several, with the ten workspaces shared out between them. There is no telemetry.

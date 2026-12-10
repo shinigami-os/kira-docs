@@ -67,6 +67,7 @@ export default defineConfig({
         items: [
           { text: 'Overview', link: '/desktop/overview' },
           { text: 'The Line', link: '/desktop/the-line' },
+          { text: 'Rinne', link: '/desktop/rinne' },
           { text: 'Sleex', link: '/desktop/sleex' },
         ],
       },
