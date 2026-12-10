@@ -38,6 +38,7 @@ On the bare desktop, the left button draws cells and the right button opens the 
 | `Ctrl+V` | a pattern from the clipboard (RLE or plaintext) |
 | `Ctrl+Z` / `Ctrl+Shift+Z` | undo / redo |
 | `C` held | clear the world |
+| `Ctrl+Del` | wipe the screen you are on (the rest of its world stays) |
 | `Esc` | leave |
 
 Your own patterns live in `~/.local/share/the-line/rinne/yours/`: any `.rle` or `.cells` file there shows in the compass, under Yours.
