@@ -68,6 +68,7 @@ export default defineConfig({
           { text: 'Overview', link: '/desktop/overview' },
           { text: 'The Line', link: '/desktop/the-line' },
           { text: 'Rinne', link: '/desktop/rinne' },
+          { text: 'Making an add-on', link: '/desktop/the-line-addons' },
           { text: 'Sleex', link: '/desktop/sleex' },
         ],
       },
