@@ -7,14 +7,14 @@
 | `flux install [-y] [-f] [--flatpak] <package>...` | Install one or more packages. A `kira-`-prefixed name is built from a kotodama recipe, anything else is resolved against Alpine's package index. Dependencies across all of them are resolved together into one list, always shown before installing. `-y` skips the confirmation prompt; `-f` forces a reinstall even if the package is already installed at the current version. `--flatpak` installs from Flathub instead, skipping both other sources entirely. |
 | `flux remove [-a] <package>` | Remove a package and every file it installed. `-a` / `--autoremove` also sweeps any dependencies left orphaned by the removal. |
 | `flux autoremove` | Remove every installed package that was pulled in only as a dependency and is no longer needed by anything. |
-| `flux search <term>` | Search kotodama recipes by name or description. Does not search the Alpine index. |
+| `flux search <term>` | Search kotodama recipes, Alpine's main and community index, and Flathub apps (installed with `flux install --flatpak <app id>`). |
 | `flux info <package>` | Show a package's metadata, dependencies, and install status, from its kotodama recipe. For an installed Alpine package, shows what the package database knows (version, install date, source) without recipe-level detail. |
 | `flux check [--files]` | Sync the local kotodama recipe repo and the Alpine package index, then report which installed packages (either source) have a newer version available. Read-only: it never installs anything. `--files` also lists installed files you have modified since they were installed. |
 | `flux upgrade` | Install whatever `flux check` found, in one batch. |
 | `flux why <package>` | Show the chain of packages that keeps a package installed, ending at what you installed by name. |
 | `flux build [--cross] <package>` | Force a local build of a kotodama recipe, optionally against the configured cross sysroot. Alpine packages are never built locally. |
 | `flux list [-a]` | List installed packages, sorted alphabetically, with their version and source. `-a` includes auto-installed dependencies. |
-| `flux cache <subcommand>` | Manage the local binary cache. **Not implemented yet** - every subcommand currently just prints a placeholder. |
+| `flux cache clean [--unused\|--all] [-y]` | Free space in the package cache `/var/cache/flux`. `--unused` (the default) keeps, for each installed package, its installed version and its current recipe version; `--all` removes every cached package and the build directory too. The Alpine index is always kept. |
 | `flux version` | Print the installed flux version. |
 | `flux sys check` | Report whether a newer flux, kira-base, or kernel release is available. Never changes anything. |
 | `flux sys upgrade [flux\|base\|kernel] [-f]` | Update flux itself, the kira-base core image (musl, BusyBox, runit, eudev, curl), or the Shinigami kernel. With no target, all three in turn. `-f` redoes it even if already current. |

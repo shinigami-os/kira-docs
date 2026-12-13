@@ -36,7 +36,7 @@ Lists every package currently installed. Add `-a` to include packages that were 
 flux search <term>
 ```
 
-Searches kotodama recipes only, so it only ever turns up `kira-*` packages. Most software has no recipe at all - it installs straight from Alpine by its plain name, so if `flux search` comes up empty, just try `sudo flux install <name>` directly before assuming it isn't packaged.
+Searches Kira's recipes, Alpine's packages and Flathub. An app found only on Flathub (VS Code, for example) installs with `sudo flux install --flatpak <app id>`.
 
 ## Install what you need
 

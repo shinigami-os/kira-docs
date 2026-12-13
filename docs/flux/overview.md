@@ -80,7 +80,7 @@ A kotodama recipe with no `[source]` is a meta-package: just a dependency list, 
 
 ## Known gaps
 
-`flux search` and `flux info` currently only look at kotodama recipes, not the Alpine index - neither can describe an Alpine-only package that isn't already installed. `flux cache` is a stub; every subcommand just prints a placeholder for now.
+`flux info` currently only looks at kotodama recipes, not the Alpine index: it cannot describe an Alpine-only package that isn't already installed.
 
 ## Where to go next
 
