@@ -40,8 +40,8 @@ The installer is a guided app. It expects you to know what a partition is, it wi
 1. **Keyboard.** Pick your keyboard layout.
 2. **Network.** Pick Ethernet or a Wi-Fi network and its password.
 3. **Disk.** Pick the disk to install to. The disk the installer booted from is not offered.
-4. **Partitioning.** Two modes are available: wipe the whole disk (creates a GPT layout with a 512 MB FAT32 EFI system partition, an optional swap partition, and an ext4 root partition), or install into the largest free space of an existing disk. Manual partitioning is not available yet.
-5. **Swap.** Choose how much swap, or none.
+4. **Partitioning.** Three modes: wipe the whole disk (a GPT layout with a 512 MB FAT32 EFI system partition, an optional swap partition and an ext4 root partition), install into the largest free space of the disk, or lay out the partitions yourself. In the manual layout every disk is listed with its partitions and free space; pick a row and choose what it becomes: the system (`/`), your files (`/home`), the EFI boot partition, swap, or another mount point. Existing partitions can be left alone, reused (ext and FAT partitions can keep their files, such as an old `/home` or another system's EFI partition) or deleted, and new partitions can be made in free space on GPT disks. `/` is always erased and formatted as ext4, and one EFI partition is required. Nothing is written until you hold the button on the review screen, which lists what will be erased.
+5. **Swap.** Choose how much swap, or none. In the manual layout swap is one of your partitions instead, so this step is skipped.
 6. **Computer name, user and passwords.** Set a hostname, create your own user account and password, and choose whether root shares that password.
 7. **Time zone.**
 8. **System.** Choose **The Line** (Kira's own desktop), **Sleex** (the AxOS desktop) or **Server** (a shell and nothing else). You can add any of the others later with flux.
