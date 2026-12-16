@@ -1,8 +1,10 @@
 # Shell and Developer Tools
 
-## Shell: ZSH
+## Shell: ZSH or fish
 
-ZSH is the default shell for every user on Kira, including root. `/bin/sh` remains BusyBox's shell, used for scripts and early boot, ZSH is what you actually land in.
+Kira supports both ZSH and [fish](https://fishshell.com). ZSH is the default for every user, including root; the installer asks which one your own account gets, and you can switch at any time. `/bin/sh` remains BusyBox's shell, used for scripts and early boot.
+
+### ZSH
 
 It ships with:
 
@@ -12,6 +14,22 @@ It ships with:
 - the `git` plugin from oh-my-zsh
 
 Useful aliases are set up out of the box: navigation shortcuts, `ll` and `la` for listing, short flux shortcuts, git shortcuts, and runit shortcuts for `reboot` and `poweroff`.
+
+### fish
+
+fish comes with suggestions from your history, syntax colours and completions built in. The `kira-fish` package adds Kira's side: the same environment and listing aliases as ZSH, the git shortcuts as fish abbreviations (`gs`, `gc`, `gp`...), and the automatic Python virtual environment when you enter a project with a `.venv`.
+
+To switch to fish after installing:
+
+- on The Line: **Settings > System > Shell**, which installs fish the first time you pick it;
+- anywhere else:
+
+```sh
+sudo flux install kira-fish
+sudo usermod -s /usr/bin/fish $USER
+```
+
+New terminals use the new shell; log out and back in for everything else. The Line's cheat sheet (Super+F1) then lists fish's keys instead of ZSH's. Going back is the same with `/bin/zsh`.
 
 ## Ready to code on first boot
 

@@ -5,7 +5,7 @@ Kira is built in layers, and the boundary between them is deliberate: a small, f
 ```
 ┌─────────────────────────────────────────────┐
 │                 Desktop / Shell              │
-│      The Line · Sleex · ZSH · dev tools      │
+│  The Line · Sleex · ZSH · fish · dev tools   │
 ├─────────────────────────────────────────────┤
 │                     flux                     │
 │   kotodama recipes (kira-*) · binary cache   │

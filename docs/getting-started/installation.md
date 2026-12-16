@@ -43,10 +43,11 @@ The installer is a guided app. It expects you to know what a partition is, it wi
 4. **Partitioning.** Three modes: wipe the whole disk (a GPT layout with a 512 MB FAT32 EFI system partition, an optional swap partition and an ext4 root partition), install into the largest free space of the disk, or lay out the partitions yourself. In the manual layout every disk is listed with its partitions and free space; pick a row and choose what it becomes: the system (`/`), your files (`/home`), the EFI boot partition, swap, or another mount point. Existing partitions can be left alone, reused (ext and FAT partitions can keep their files, such as an old `/home` or another system's EFI partition) or deleted, and new partitions can be made in free space on GPT disks. `/` is always erased and formatted as ext4, and one EFI partition is required. Nothing is written until you hold the button on the review screen, which lists what will be erased.
 5. **Swap.** Choose how much swap, or none. In the manual layout swap is one of your partitions instead, so this step is skipped.
 6. **Computer name, user and passwords.** Set a hostname, create your own user account and password, and choose whether root shares that password.
-7. **Time zone.**
-8. **System.** Choose **The Line** (Kira's own desktop), **Sleex** (the AxOS desktop) or **Server** (a shell and nothing else). You can add any of the others later with flux.
-9. **Review.** Every answer is listed, and nothing has been written to a disk until you hold the confirm button here.
-10. **Install.** The installer partitions and formats the disk, copies the base system, installs the packages for your system, and installs the GRUB bootloader. If a step fails it undoes its mounts, so you can simply try again.
+7. **Shell.** ZSH or fish for your account (see [Shell and Developer Tools](/shell-and-tools)). Root keeps ZSH.
+8. **Time zone.**
+9. **System.** Choose **The Line** (Kira's own desktop), **Sleex** (the AxOS desktop) or **Server** (a shell and nothing else). You can add any of the others later with flux.
+10. **Review.** Every answer is listed, and nothing has been written to a disk until you hold the confirm button here.
+11. **Install.** The installer partitions and formats the disk, copies the base system, installs the packages for your system, and installs the GRUB bootloader. If a step fails it undoes its mounts, so you can simply try again.
 
 If you connected to Wi-Fi in the installer, that connection carries over to the installed system automatically, no need to reconnect on first boot.
 
