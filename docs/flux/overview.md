@@ -30,6 +30,7 @@ Installing a package that is already present but whose recipe (or the Alpine ind
 A couple of refusals exist specifically to keep the two sources from stepping on each other:
 - If an Alpine package would be installed under a name already tracked from a *different* source, flux refuses rather than silently overwrite it (`-f` overrides this, with a loud warning even then).
 - Before copying an Alpine package's files onto the system, flux checks every path against every other installed package's own file list, and aborts on a collision rather than overwrite.
+- A kotodama package that would overwrite a file of another kotodama package is refused too, unless the file is the same (`-f` overrides this). It can replace an Alpine package's file: that is how Kira's own builds take over from Alpine's.
 - An Alpine package with a post-install trigger script shows that script and asks for explicit confirmation before running it as root - this is third-party code, unlike a kotodama recipe's own hooks.
 
 Packages pulled in only as a dependency are marked as auto-installed. If nothing depends on them anymore, `flux autoremove` (or `flux remove -a <package>`) cleans them up:

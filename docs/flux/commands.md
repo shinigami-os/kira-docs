@@ -11,6 +11,9 @@
 | `flux info <package>` | Show a package's metadata, dependencies, and install status, from its kotodama recipe. For an installed Alpine package, shows what the package database knows (version, install date, source) without recipe-level detail. |
 | `flux check [--files]` | Sync the local kotodama recipe repo and the Alpine package index, then report which installed packages (either source) have a newer version available. Read-only: it never installs anything. `--files` also lists installed files you have modified since they were installed. |
 | `flux upgrade` | Install whatever `flux check` found, in one batch. |
+| `flux undo [-y]` | Put the packages back as they were before the last command that changed them. Run it again to go one step further back, up to three. Your own edits in `/etc` stay. What a package's scripts did and the `flux sys` commands are not undone. |
+| `flux history [<number>]` | List what was installed, upgraded, removed and undone, and when. With a number, the packages that command changed. |
+| `flux hold [<package>...]` / `flux unhold <package>...` | Leave a package exactly as it is, no install, upgrade or removal, until it is unheld. `flux hold` alone lists the held ones. |
 | `flux why <package>` | Show the chain of packages that keeps a package installed, ending at what you installed by name. |
 | `flux build [--cross] <package>` | Force a local build of a kotodama recipe, optionally against the configured cross sysroot. Alpine packages are never built locally. |
 | `flux list [-a]` | List installed packages, sorted alphabetically, with their version and source. `-a` includes auto-installed dependencies. |
@@ -22,7 +25,7 @@
 | `flux sys clean kernel [--keep N] [-y]` | Remove old kernels beyond the newest N (default 2). The running kernel is never removed. |
 | `flux checksum-backfill` | Record checksums for packages installed before modified-file tracking existed. |
 
-Commands that change the system (`install`, `remove`, `autoremove`, `check`, `upgrade`, `build`) need root: run them with `sudo`.
+Commands that change the system (`install`, `remove`, `autoremove`, `check`, `upgrade`, `undo`, `hold`, `unhold`, `build`) need root: run them with `sudo`.
 
 ## Exit codes
 
