@@ -64,6 +64,14 @@ sudo flux sys upgrade base
 
 It tells you at the end whether a reboot is required.
 
+If the new base causes trouble, bring the previous one back and reboot:
+
+```sh
+sudo flux sys rollback base
+```
+
+The files an update replaces are kept for this. Running the same command again returns to the new base.
+
 ## Updating the kernel
 
 ```sh
@@ -80,7 +88,7 @@ sudo flux sys clean kernel --keep 2
 
 This removes old kernels beyond the number you keep. The kernel you are running is never removed.
 
-`flux sys upgrade` with no target does all three in turn (flux, then base, then kernel), and keeps going if one of them fails. Add `-f` to a single target to redo it even when already current.
+`flux sys upgrade` with no target does all three in turn (flux, then the kernel, then the base), and keeps going if one of them fails. Add `-f` to a single target to redo it even when already current.
 
 ## A sensible update routine
 
@@ -89,6 +97,8 @@ sudo flux check
 ```
 
 Read what it tells you, then run `sudo flux upgrade` for the packages, and `flux sys check` to see whether flux, the base or the kernel moved too. None of these steps are required to happen together or on any particular schedule, update as often or as rarely as you like.
+
+On The Line, Settings › Updates does all of it with one button, and shows what changed in each of Kira's own tools.
 
 ## Where to go next
 

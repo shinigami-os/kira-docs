@@ -48,6 +48,17 @@ sudo flux install <package>
 
 If you write code, look at the `kira-devkit-*` packages, they bundle a whole language toolchain in one install. See [Shell and Developer Tools](/shell-and-tools) for details.
 
+## Log in from another computer
+
+SSH is installed but off on a new system. Turn it on in Settings › Network (The Line), or from a terminal:
+
+```sh
+sudo rm /etc/sv/sshd/down
+sudo sv up sshd
+```
+
+It stays on after a restart. The desktops also come with a firewall that lets in SSH and little else: to open a port for something of your own, add a rule in `/etc/kira-firewall.d` (its `README` has an example), or stop it with `sudo sv down firewall`.
+
 ## Inspect what is running
 
 Because Kira is transparent by default, nothing about the running system is hidden behind a generated config or a binary you cannot read:

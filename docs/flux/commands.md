@@ -18,6 +18,7 @@
 | `flux version` | Print the installed flux version. |
 | `flux sys check` | Report whether a newer flux, kira-base, or kernel release is available. Never changes anything. |
 | `flux sys upgrade [flux\|base\|kernel] [-f]` | Update flux itself, the kira-base core image (musl, BusyBox, runit, eudev, curl), or the Shinigami kernel. With no target, all three in turn. `-f` redoes it even if already current. |
+| `flux sys rollback base` | Bring back the kira-base that the last update replaced. The same command returns to the new one. Needs a reboot. |
 | `flux sys clean kernel [--keep N] [-y]` | Remove old kernels beyond the newest N (default 2). The running kernel is never removed. |
 | `flux checksum-backfill` | Record checksums for packages installed before modified-file tracking existed. |
 
