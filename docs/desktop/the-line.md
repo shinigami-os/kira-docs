@@ -22,7 +22,7 @@ Three small tiles sit beneath the line, and when you need more they grow into pa
 - **Wallpapers and colours** (`Super+T`): pictures, animated GIFs and videos, for every screen or one. The accent can follow the wallpaper, and GTK and Qt apps wear the same colours.
 - **A settings app** (`Super+I`) with a search over every setting: network, Bluetooth, sound, displays, input, appearance, shortcuts, power, notifications, night light, sign-in, and more.
 - **A lock screen** drawn as the line, with face (howdy) and fingerprint (fprintd) unlock as options.
-- **Add-ons** (Settings › Add-ons): [Rinne](/desktop/rinne), the Game of Life as a living wallpaper; Kagemusha, a decoy screen bigger than the real one; and Kokuin, how the machine boots. Each one is installed, removed and set up from there, and The Line never depends on them. To write one: [Making an add-on](/desktop/the-line-addons).
+- **[Add-ons](#add-ons)**: a living wallpaper, a decoy screen, or one you write yourself.
 - **The rest**: a cheat sheet that reads every shortcut live (`Super+F1`), clipboard history, an emoji picker, screenshots and screen recording, a notification daemon, and a few surprises.
 
 It runs on one screen or several, with the ten workspaces shared out between them. There is no telemetry.
@@ -40,6 +40,16 @@ This installs the shell, its session, the settings app and the programs it relie
 Everything you set lives in `~/.config/the-line/`, and updates only ever replace the files under `/usr/share/the-line`. `config.json` is the source of your settings; the files other programs read (the idle configuration and the Hyprland snippets for workspaces, input, shortcuts and floating windows) are generated from it. Three files are yours to edit in `~/.config/the-line/hypr/`: `monitors.lua`, `apps.lua` for your own app shortcuts, and `custom.lua`, loaded last. A `README.md` in the same folder, rewritten at each login, lists every file and whether it is yours.
 
 If you come from Sleex, its monitor layout, app shortcuts and general settings are copied over at the first login.
+
+## Add-ons
+
+The Line can be extended. An add-on can bring a wallpaper, draw over the windows, show figures in the dashboard, have its own page in Settings and bind keys, and The Line never depends on it. **Settings › Add-ons** installs, removes and sets up these three:
+
+- [Rinne](/desktop/rinne), the Game of Life as a living wallpaper;
+- Kagemusha, a decoy screen bigger than the real one;
+- Kokuin, [how the machine boots](/shell-and-tools#kokuin-how-your-machine-boots).
+
+It also lists any other add-on it finds on your machine. Anyone can write one, in QML: [Making an add-on](/desktop/the-line-addons) says how.
 
 ## Where to go next
 

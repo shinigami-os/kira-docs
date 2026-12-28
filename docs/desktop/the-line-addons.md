@@ -29,6 +29,7 @@ Settings › Add-ons does both by itself for the add-ons it installs.
   "id": "rinne",
   "api": 1,
   "name": "Rinne",
+  "version": "1.1",
   "about": "Conway's Game of Life as a living wallpaper",
   "module": "TheLine.Rinne.Addon",
   "shell": "RinneShell",
@@ -45,6 +46,7 @@ Settings › Add-ons does both by itself for the add-ons it installs.
 | `id` | the add-on's name, the same as its folder; a wallpaper is saved as `"addon:<id>"` |
 | `api` | `1`; a manifest with another value is skipped |
 | `name`, `about` | shown in Settings |
+| `version` | optional, shown in Settings when no flux package gives one |
 | `module` | the QML module (URI) that holds every type below |
 | `shell`, `wallpaper`, `overlay`, `dashboard`, `settings`, `hypr` | the hooks, all optional: see below |
 
@@ -58,6 +60,7 @@ Every object The Line makes from an add-on gets a `shell` property: the only par
 | `onBattery` | running on battery |
 | `primaryScreen` | the main screen's name |
 | `idleDim`, `idleLock` | the idle steps from Settings › Power & idle, in minutes (0: never) |
+| `bars` | the music visualiser's bars while it runs, 64 numbers from 0 to 1, the lowest sounds first (empty otherwise); `barsChanged` comes up to 60 times a second |
 | `wallpaperScreens(id)` | the screens showing add-on `id`'s wallpaper (and the one the picker previews it on) |
 | `showWallpaper(id, screen, on)` | put the add-on's wallpaper on `screen` (`""`: every screen), or give the screen back the picture it replaced |
 | `readout(name, text, level)` | a value changed by one of your keys: the clock tile shows its name and value, as for the volume; `level` (0 to 1) also draws the line as a gauge, `-1` draws none |
@@ -75,7 +78,7 @@ Made once when the shell starts (and again after `addonRefresh`), with `shell` s
 
 ### wallpaper: an Item for each screen
 
-Its type gets `shell`, `screenName`, and `still`: `true` on the lock screen, where it must draw one frame and run nothing (The Line blurs and dims it like a picture). It lies under the windows and takes the clicks of the bare desktop. `label` and `thumbnail` (a file in the add-on's folder) put it in the "Living" lane of both wallpaper pickers, where the full-screen preview shows it live. Draw only while it is seen: a wallpaper that redraws makes the compositor redraw that screen every frame.
+Its type gets four properties, and must have them all: `shell`, `screenName`, `paused` and `still`. `paused` is `true` while nothing of it can be seen (under a fullscreen window, for one): run nothing then. `still` is `true` on the lock screen, where The Line blurs and dims it like a picture: draw one frame and stop, unless your own settings let it go on slowly there. It lies under the windows and takes the clicks of the bare desktop. `label` and `thumbnail` (a file in the add-on's folder) put it in the "Living" lane of both wallpaper pickers, where the full-screen preview shows it live. Draw only while it is seen: a wallpaper that redraws makes the compositor redraw that screen every frame.
 
 ### overlay: an Item over the windows, for each screen
 
@@ -130,4 +133,4 @@ ln -s "$PWD/addon" ~/.local/share/the-line-addons/my-addon
 QML_IMPORT_PATH="$PWD/build" qs -p /usr/share/the-line
 ```
 
-On Kira Linux an add-on is a package like any other, with a [kotodama recipe](/flux/kotodama-recipes) that builds and installs it (Rinne's is `kira-the-line-rinne`). Settings › Add-ons installs and removes the add-ons The Line knows; any other add-on loads all the same, and its page is found by the search.
+On Kira Linux an add-on is a package like any other, with a [kotodama recipe](/flux/kotodama-recipes) that builds and installs it (Rinne's is `kira-the-line-rinne`). Settings › Add-ons installs and removes the add-ons The Line knows. Any other one it finds in those folders loads all the same, and is listed there under "Others found here", with its version, its folder and its page.
