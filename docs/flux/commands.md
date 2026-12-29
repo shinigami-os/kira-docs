@@ -4,12 +4,12 @@
 
 | Command | Action |
 |---|---|
-| `flux install [-y] [-f] [--flatpak] <package>...` | Install one or more packages. A `kira-`-prefixed name is built from a kotodama recipe, anything else is resolved against Alpine's package index. Dependencies across all of them are resolved together into one list, always shown before installing. `-y` skips the confirmation prompt; `-f` forces a reinstall even if the package is already installed at the current version. `--flatpak` installs from Flathub instead, skipping both other sources entirely. |
+| `flux install [-y] [-f] [-v] [--flatpak] <package>...` | Install one or more packages. A `kira-`-prefixed name is built from a kotodama recipe, anything else is resolved against Alpine's package index. Dependencies across all of them are resolved together into one list, always shown before installing. `-y` answers yes to every question, the one about the packages' own scripts included; `-f` forces a reinstall even if the package is already installed at the current version; `-v` prints every step instead of the progress line. `--flatpak` installs from Flathub instead, skipping both other sources entirely. |
 | `flux remove [-a] <package>` | Remove a package and every file it installed. `-a` / `--autoremove` also sweeps any dependencies left orphaned by the removal. |
 | `flux autoremove` | Remove every installed package that was pulled in only as a dependency and is no longer needed by anything. |
 | `flux search <term>` | Search kotodama recipes, Alpine's main and community index, and Flathub apps (installed with `flux install --flatpak <app id>`). |
 | `flux info <package>` | Show a package's metadata, dependencies, and install status, from its kotodama recipe. For an installed Alpine package, shows what the package database knows (version, install date, source) without recipe-level detail. |
-| `flux check [--files]` | Sync the local kotodama recipe repo and the Alpine package index, then report which installed packages (either source) have a newer version available. Read-only: it never installs anything. `--files` also lists installed files you have modified since they were installed. |
+| `flux check [--files]` | Sync the local kotodama recipe repo and the Alpine package index, then report which installed packages (either source) have a newer version available, and which dependencies of `kira-*` packages are missing. Read-only: it never installs anything. `--files` also lists installed files you have modified since they were installed. |
 | `flux upgrade` | Install whatever `flux check` found, in one batch. |
 | `flux undo [-y]` | Put the packages back as they were before the last command that changed them. Run it again to go one step further back, up to three. Your own edits in `/etc` stay. What a package's scripts did and the `flux sys` commands are not undone. |
 | `flux history [<number>]` | List what was installed, upgraded, removed and undone, and when. With a number, the packages that command changed. |
@@ -45,6 +45,7 @@ flux's exit codes are stable and will not be renumbered, which makes it safe to 
 | 9 | `FLUX_ERR_CONTAINER` | Reserved, currently unused |
 | 10 | `FLUX_ERR_SOURCE` | Invalid or unavailable source |
 | 11 | `FLUX_ERR_KOTODAMA` | Malformed or unreadable recipe file |
+| 130 | `FLUX_ERR_STOPPED` | Stopped with `Ctrl+C` |
 
 ## Examples
 

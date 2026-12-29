@@ -12,7 +12,7 @@ This does three things:
 
 1. Syncs the local kotodama recipe repository with its remote (`flux-recipes`' GitHub default branch).
 2. Re-fetches and re-verifies the Alpine package index (`main`/`community`) - this is the only time flux ever fetches that index over the network. `flux install`/`flux search` only ever read what the last `flux check` cached, so installing an Alpine-only package on a machine that has never run `flux check` fails with a clear "run `flux check` first" error instead of silently fetching on its own.
-3. Compares every installed package's recorded version, kotodama or Alpine alike, against what it just synced, and reports anything with a newer version available.
+3. Compares every installed package's recorded version, kotodama or Alpine alike, against what it just synced, and reports anything with a newer version available. A missing dependency of a `kira-*` package is reported too, and `flux upgrade` installs it.
 
 It never installs anything. Add `--files` to also list the files you have modified since they were installed, which is useful before an upgrade overwrites them.
 
@@ -25,6 +25,8 @@ sudo flux upgrade
 ```
 
 Installs exactly what `flux check` reports, kotodama or Alpine alike, upgrading each package to the version just synced, in one batch.
+
+You can stop it with `Ctrl+C`: what is already upgraded stays, and running `sudo flux upgrade` again installs the rest. If a package fails, the others are still upgraded, and flux shows why it failed and where its log is. At the end, it names the running programs that still use their old version. If an update causes trouble, `sudo flux undo` puts the packages back as they were.
 
 Ordinary packages can also just be reinstalled directly the same way they install, which is what `flux upgrade` does under the hood:
 
