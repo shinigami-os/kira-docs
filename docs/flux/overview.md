@@ -12,7 +12,7 @@ There is no fallback between the two - a missing `kira-*` recipe is just a "pack
 - **Reproducible builds.** The same kotodama recipe against the same source produces the same output.
 - **Binary cache.** Compilation is skipped whenever a valid, signed binary already exists locally or on the remote cache server.
 - **Dependency-minimal.** Build dependencies are only pulled in for a package that actually needs to compile from source. A package with a cache hit, an Alpine package (Alpine ships prebuilt), or a meta-package, never drags a build toolchain along with it.
-- **Transparent.** Every operation prints what it is doing and why, before it does it.
+- **Transparent.** What will be installed is always shown first, one line shows how far the work is, and everything the work printed is kept in a log. See [While it works](#while-it-works).
 - **Scriptable.** Exit codes are stable and documented, so flux works reliably in shell scripts and CI pipelines. See the [command reference](/flux/commands) for the full list.
 - **Cross-compile aware.** `flux build --cross` builds a kotodama recipe against a configured cross sysroot instead of the host, which is how Kira's own packages get built in the first place.
 
@@ -31,13 +31,24 @@ A couple of refusals exist specifically to keep the two sources from stepping on
 - If an Alpine package would be installed under a name already tracked from a *different* source, flux refuses rather than silently overwrite it (`-f` overrides this, with a loud warning even then).
 - Before copying an Alpine package's files onto the system, flux checks every path against every other installed package's own file list, and aborts on a collision rather than overwrite.
 - A kotodama package that would overwrite a file of another kotodama package is refused too, unless the file is the same (`-f` overrides this). It can replace an Alpine package's file: that is how Kira's own builds take over from Alpine's.
-- An Alpine package with a post-install trigger script shows that script and asks for explicit confirmation before running it as root - this is third-party code, unlike a kotodama recipe's own hooks.
+- Some Alpine packages come with scripts that run as root. This is third-party code, unlike a kotodama recipe's own hooks, so flux asks first: once for all the packages, after the downloads and before anything is installed. `v` shows the scripts, `e` asks for each package, and answering no installs nothing. `-y` runs them without asking.
 
 Packages pulled in only as a dependency are marked as auto-installed. If nothing depends on them anymore, `flux autoremove` (or `flux remove -a <package>`) cleans them up:
 
 ```sh
 flux autoremove
 ```
+
+## While it works
+
+On a terminal, `flux check`, `flux install` and `flux upgrade` show one line that fills up as the work advances. Below it is what is being downloaded (several files at once) or installed, and the last thing the work itself said. On The Line, it uses the accent colour you chose.
+
+- **Logs.** Everything the builds and scripts print goes to a log in `/var/log/flux`. The last 20 are kept.
+- **Failures.** One package that fails does not stop the others. At the end, flux says why it failed, where the log is, and which command tries again.
+- **Stopping.** `Ctrl+C` stops the work without leaving a package half installed: a download or a build is dropped at once, a package whose files are being copied is finished first. What is already installed stays. After a stopped upgrade, `sudo flux upgrade` installs the rest.
+- **Restarting programs.** After an update, flux names the running programs that still use their old version, and says whether to restart the computer or only to close and open them again.
+
+`flux install -v` prints every step instead. When its output goes to a file or another program, flux prints plain lines, and it respects `NO_COLOR`.
 
 ## Installing via Flatpak instead
 
