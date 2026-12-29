@@ -41,6 +41,18 @@ SATA/AHCI is the normal choice and works once Secure Boot is disabled - if CD-RO
 
 IDE is not available as an option on `q35` machines (the libvirt default) since `q35` has no legacy IDE controller - this is only relevant if you are used to older guides recommending it for older machine types.
 
+## Running virtual machines on Kira
+
+To use Kira as the host, install the kit rather than Alpine's `virt-manager` alone:
+
+```sh
+sudo flux install kira-devkit-libvirt
+```
+
+It brings virt-manager, libvirt and QEMU with the video, audio and USB parts that Alpine ships as separate packages, starts the services, and gives your user access to them. Log out and back in once for that access to apply.
+
+With `virt-manager` alone, creating a VM can fail with "this QEMU binary lacks any suitable 'virtio' video device frontend". Installing the kit fixes it.
+
 ## Where to go from here
 
 - [Installation](/getting-started/installation), for installing to a real disk once the live environment boots.
