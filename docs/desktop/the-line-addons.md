@@ -1,6 +1,6 @@
 # Making an add-on for The Line
 
-An add-on is a package that plugs into [The Line](/desktop/the-line) without The Line ever depending on it. It can run code for the whole shell, draw a wallpaper, draw over the windows, show figures in the dashboard, have its own page in Settings and bind keys. [Rinne](/desktop/rinne), the Game of Life wallpaper, is built this way and is the complete example: [github.com/shinigami-os/the-line-rinne](https://github.com/shinigami-os/the-line-rinne).
+An add-on plugs into [The Line](/desktop/the-line) without The Line ever depending on it. It can run code for the whole shell, draw a wallpaper, draw over the windows, show figures in the dashboard, have its own page in Settings and bind keys. It can be as small as two files, and a pull request puts it in everyone's Settings: see [Sharing it](#sharing-it). [Rinne](/desktop/rinne), the Game of Life wallpaper, is built this way and is the complete example: [github.com/shinigami-os/the-line-rinne](https://github.com/shinigami-os/the-line-rinne).
 
 ## How The Line finds an add-on
 
@@ -11,7 +11,7 @@ An add-on is a folder `the-line-addons/<id>/` holding a manifest, `addon.json`. 
 /usr/share/the-line-addons/<id>/addon.json          installed by a package
 ```
 
-The manifest names a QML module and the type it gives each hook. The Line never `import`s an add-on module: it asks for each type by name, so a missing or broken add-on only counts as absent (logged once), and a screen that showed its wallpaper gets its previous picture back.
+The manifest names the type it gives each hook: a `.qml` file beside the manifest, or a type of a QML module when the add-on has a compiled part. The Line never `import`s them: it asks for each type by name, so a missing or broken add-on only counts as absent (logged once), and a screen that showed its wallpaper gets its previous picture back.
 
 After installing or removing an add-on, tell the running shell:
 
@@ -21,6 +21,36 @@ qs -p /usr/share/the-line ipc call line addonUnload <id>    # let it go before i
 ```
 
 Settings › Add-ons does both by itself for the add-ons it installs.
+
+## The smallest one
+
+Two files in `~/.local/share/the-line-addons/hello/`, and nothing to build:
+
+```json
+{ "id": "hello", "api": 1, "name": "Hello", "about": "A word in the corner of the screen", "overlay": "HelloOverlay" }
+```
+
+```qml
+// HelloOverlay.qml
+import QtQuick
+import TheLine.Ui
+
+Item {
+    required property var shell
+    required property string screenName
+    readonly property bool wantsInput: false
+    readonly property bool wantsKeys: false
+
+    Text {
+        anchors { right: parent.right; bottom: parent.bottom; margins: 20 }
+        text: "hello"
+        color: Theme.muted
+        font.family: Theme.mono
+    }
+}
+```
+
+Run `addonRefresh` (above) and it shows. The files beside the manifest can use each other by name, as in any QML folder.
 
 ## The manifest
 
@@ -47,7 +77,7 @@ Settings › Add-ons does both by itself for the add-ons it installs.
 | `api` | `1`; a manifest with another value is skipped |
 | `name`, `about` | shown in Settings |
 | `version` | optional, shown in Settings when no flux package gives one |
-| `module` | the QML module (URI) that holds every type below |
+| `module` | the QML module (URI) that holds every type below. Leave it out when they are `.qml` files beside the manifest (`"overlay": "HelloOverlay"` is `HelloOverlay.qml`) |
 | `shell`, `wallpaper`, `overlay`, `dashboard`, `settings`, `hypr` | the hooks, all optional: see below |
 
 ## The shell interface
@@ -115,6 +145,8 @@ The global `the-line:rinneEditor` is a `GlobalShortcut { appid: "the-line"; name
 
 ## Building and installing
 
+An add-on made only of QML has nothing to build: its folder is the add-on. This part is for one with a module of its own, in C++ or not.
+
 The QML module goes where Qt finds modules, the folder where The Line looks for add-ons. With CMake:
 
 ```cmake
@@ -134,3 +166,29 @@ QML_IMPORT_PATH="$PWD/build" qs -p /usr/share/the-line
 ```
 
 On Kira Linux an add-on is a package like any other, with a [kotodama recipe](/flux/kotodama-recipes) that builds and installs it (Rinne's is `kira-the-line-rinne`). Settings › Add-ons installs and removes the add-ons The Line knows. Any other one it finds in those folders loads all the same, and is listed there under "Others found here", with its version, its folder and its page.
+
+## Sharing it
+
+[the-line-addons](https://github.com/shinigami-os/the-line-addons) is the list The Line reads when someone presses **Check for new add-ons** in Settings › Add-ons. Your add-on stays in your own repo, on your own account: the list only links to it, and a pull request adds the link.
+
+1. Put the add-on in a public repo, with a license. `addon.json` sits at its root, or one folder down.
+2. Fork [the-line-addons](https://github.com/shinigami-os/the-line-addons), link your repo under the `id` of your `addon.json`, and check it:
+
+   ```sh
+   git submodule add --depth 1 https://github.com/you/your-addon addons/my-addon
+   tools/index.py --check my-addon
+   git commit -am "feat: add my-addon" && git push
+   ```
+
+3. Open a pull request. The same check runs on it, and the code is read before it is merged. A few minutes after that, everyone's Settings can find it.
+
+The link is to one exact commit, the one that was read, and that is what people get. To ship a newer version, open a pull request that moves it:
+
+```sh
+git submodule update --init --remote addons/my-addon
+git commit -am "feat: my-addon 1.1"
+```
+
+What gets turned down: an add-on that does something its `about` doesn't say, sends anything out without asking, fetches code to run, imports The Line's own modules, or redraws all the time while nothing of it is seen.
+
+Settings installs an add-on made only of QML by itself, into `~/.local/share/the-line-addons/`, without root. One with a `module` needs building, so the list shows it but it has to come as a package: say so in the pull request.

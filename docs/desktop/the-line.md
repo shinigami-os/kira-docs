@@ -49,7 +49,9 @@ The Line can be extended. An add-on can bring a wallpaper, draw over the windows
 - Kagemusha, a decoy screen bigger than the real one;
 - Kokuin, [how the machine boots](/shell-and-tools#kokuin-how-your-machine-boots).
 
-It also lists any other add-on it finds on your machine. Anyone can write one, in QML: [Making an add-on](/desktop/the-line-addons) says how.
+**Check for new add-ons**, on the same page, looks for the ones other people made. They come from [a public list](https://github.com/shinigami-os/the-line-addons) where each one was read before it was added; it still is someone else's code, running with your rights, and Settings says so before it installs one. It also lists any other add-on it finds on your machine.
+
+Anyone can write one, in QML, and [share it with a pull request](/desktop/the-line-addons#sharing-it): [Making an add-on](/desktop/the-line-addons) says how.
 
 ## Where to go next
 
